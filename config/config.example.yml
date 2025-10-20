@@ -1,0 +1,65 @@
+# Example configuration for OpenWebUI Search Integration
+# Copy this file to config.yml and modify as needed
+
+search:
+  # Search backend type: meilisearch, elasticsearch, or custom
+  backend: "meilisearch"
+  
+  # Search service connection details
+  host: "localhost"
+  port: 7700
+  
+  # Authentication (keep secure!)
+  master_key: "CHANGE_THIS_TO_YOUR_MASTER_KEY"
+  
+  # Index settings
+  default_index: "openwebui_data"
+  
+  # Performance tuning
+  max_results: 100
+  timeout_seconds: 30
+
+discovery:
+  # Discovery method: static, dns, mdns, consul
+  method: "static"
+  
+  # How often to check for service availability (seconds)
+  refresh_interval: 30
+  
+  # Fallback endpoints if discovery fails
+  fallback_endpoints:
+    - "http://localhost:7700"
+    - "http://127.0.0.1:7700"
+
+durability:
+  # Automatic service restart
+  auto_restart: true
+  
+  # Health check configuration
+  health_check_interval: 10
+  health_check_endpoint: "/health"
+  
+  # Retry logic
+  max_retries: 5
+  retry_backoff: 2  # Exponential backoff multiplier
+  initial_retry_delay: 1  # seconds
+  
+  # Connection pooling
+  connection_pool_size: 10
+  connection_timeout: 5
+
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "/var/log/openwebui-search/service.log"
+  max_size_mb: 100
+  backup_count: 5
+
+monitoring:
+  # Enable metrics collection
+  enabled: true
+  port: 9090
+  
+  # Metrics to track
+  track_query_count: true
+  track_response_time: true
+  track_error_rate: true

@@ -1,0 +1,42 @@
+[Unit]
+Description=OpenWebUI Search Backend Service
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=meilisearch
+Group=meilisearch
+
+# Meilisearch executable
+ExecStart=/usr/local/bin/meilisearch --http-addr 0.0.0.0:7700 --db-path /var/lib/meilisearch/data --env production
+
+# Environment
+Environment="MEILI_MASTER_KEY=YOUR_MASTER_KEY_HERE"
+Environment="MEILI_ENV=production"
+
+# Working directory
+WorkingDirectory=/var/lib/meilisearch
+
+# Restart policy for durability
+Restart=always
+RestartSec=5
+StartLimitInterval=0
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/meilisearch
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=meilisearch
+
+# Resource limits
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
