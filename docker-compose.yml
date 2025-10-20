@@ -7,8 +7,8 @@ services:
     ports:
       - "7700:7700"
     environment:
-      - MEILI_MASTER_KEY=your_secure_master_key_change_this
-      - MEILI_ENV=development
+      - MEILI_MASTER_KEY=a7f3c8e9d2b1f4a6e8c5d9f7b2e4a1c3d6f8b9e2c5a7d1f4b6e8c9a2d5f7b3e6
+      - MEILI_ENV=production
       - MEILI_HTTP_ADDR=0.0.0.0:7700
     volumes:
       - ./data/meilisearch:/meili_data
