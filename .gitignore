@@ -44,3 +44,7 @@ htmlcov/
 *.tmp
 *.bak
 temp/
+
+# Docker volumes and data
+data/
+docker-compose.override.yml
