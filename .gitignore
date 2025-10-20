@@ -36,6 +36,9 @@ dist/
 build/
 *.egg-info/
 
+# Large binaries (install via package manager instead)
+scripts/meilisearch
+
 # Testing
 .pytest_cache/
 .coverage
