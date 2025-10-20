@@ -22,6 +22,24 @@ services:
     networks:
       - openwebui-network
 
+  tika:
+    image: apache/tika:latest
+    container_name: openwebui-tika
+    ports:
+      - "9998:9998"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:9998/tika"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - openwebui-network
+    # Limit memory to prevent OOM issues with large documents
+    mem_limit: 2g
+    mem_reservation: 512m
+
 networks:
   openwebui-network:
     driver: bridge

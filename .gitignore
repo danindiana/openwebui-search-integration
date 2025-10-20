@@ -52,3 +52,4 @@ temp/
 # Docker volumes and data
 data/
 docker-compose.override.yml
+test-documents/

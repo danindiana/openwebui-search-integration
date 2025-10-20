@@ -15,8 +15,21 @@
 - 💪 **Durable**: Auto-restart, health checks, and persistent storage
 - 🔍 **Auto-Discovery**: Multiple discovery methods (static, DNS, mDNS, service registry)
 - ⚡ **High Performance**: Sub-millisecond search response times
-- 📚 **Well Documented**: Comprehensive guides and examples
+- � **Document Processing**: Apache Tika integration for 1000+ file formats
+- �📚 **Well Documented**: Comprehensive guides and examples
 - 🧪 **Tested**: Full test suite included
+
+---
+
+## 🆕 What's New in v1.1
+
+✨ **Apache Tika Integration** - Process and index documents in 1000+ formats:
+- Extract text from PDF, Word, Excel, PowerPoint
+- Process emails (EML, MSG) and archives (ZIP, TAR)
+- Automatic text extraction and Meilisearch indexing
+- Simple command-line tool: `./scripts/process-document.sh`
+
+See [TIKA_ENABLED.md](TIKA_ENABLED.md) for details.
 
 ---
 
@@ -131,8 +144,17 @@ openwebui-search-integration_20251020_051251/
 
 ## 📖 Documentation
 
+### Getting Started
 - **[Quick Start Guide](QUICKSTART.md)** - Get started in 5 minutes
 - **[Setup Guide](docs/SETUP_GUIDE.md)** - Detailed installation instructions
+- **[Search Enabled](SEARCH_ENABLED.md)** - OpenWebUI search configuration
+
+### Integrations
+- **[OpenWebUI Integration](docs/OPENWEBUI_INTEGRATION.md)** - Connect OpenWebUI to search
+- **[Tika Integration](docs/TIKA_INTEGRATION.md)** - Document processing guide
+- **[Tika Quick Reference](TIKA_ENABLED.md)** - Quick start for document processing
+
+### Reference
 - **[Architecture](docs/ARCHITECTURE.md)** - System design and components
 - **[Contributing](CONTRIBUTING.md)** - How to contribute to this project
 - **[Test Results](TEST_RESULTS.md)** - Latest test suite results
